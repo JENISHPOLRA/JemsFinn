@@ -39,3 +39,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+node_modules/
+.next/
+.env*
+.DS_Store
+*.before-split
+*.backup*
+*.zip
+
+next
+polarbear-finance@0.1.0
+peachworlds-reference/
