@@ -1,5 +1,6 @@
 "use client";
 
+import MonthPicker from "@/components/month-picker";
 import LogoutButton from "@/components/logout-button";
 import { House, ReceiptText,  Tags, Download, Upload, Settings, ChevronDown,
   Ellipsis, Wallet } from "lucide-react";
@@ -63,10 +64,10 @@ export function DashboardHeader(props: any) {
 
   
   return (
-    <header className="sticky top-0 z-40 border-b border-[var(--border-soft)] bg-[var(--surface)]/95 px-4 py-3 backdrop-blur-xl sm:px-7 lg:px-10">
-      <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3">
+    <header className="relative z-40 md:sticky md:top-0 border-b border-[var(--border-soft)] bg-[var(--surface)]/95 px-4 py-3 backdrop-blur-xl sm:px-7 lg:px-10">
+      <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-3 md:flex-wrap">
 
-        <Link href="/" className="flex shrink-0 items-center gap-3">
+        <Link href="/" className="flex min-w-0 items-center gap-2 sm:gap-3">
           <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface-secondary)] text-2xl">
             🐻‍❄️
           </div>
@@ -74,13 +75,13 @@ export function DashboardHeader(props: any) {
             <h1 className="text-lg font-bold tracking-tight text-[var(--text-primary)]">
               Polarbear
             </h1>
-            <p className="text-[11px] tracking-wide text-[var(--text-muted)]">
+            <p className="whitespace-nowrap text-[10px] text-[var(--text-muted)] sm:text-[11px] sm:tracking-wide">
               PERSONAL FINANCE
             </p>
           </div>
         </Link>
 
-        <nav className="order-3 flex w-full items-center gap-1 overflow-visible lg:order-none lg:w-auto">
+        <nav className="order-3 hidden w-full items-center gap-1 overflow-visible md:flex lg:order-none lg:w-auto">
           {navigation.map((item) => {
             const Icon = item.icon;
             const active = item.href === `/#${current}`;
@@ -104,13 +105,9 @@ export function DashboardHeader(props: any) {
         </nav>
 
         <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-4">
-          <input
-            type="month"
-            aria-label="Month to view"
+          <MonthPicker
             value={props.selectedMonth ? props.selectedMonth.slice(0, 7) : ""}
-            disabled={!props.selectedMonth}
-            onChange={(e) => e.target.value && props.onMonthChange(e.target.value)}
-            className="h-11 w-[185px] shrink-0 rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] px-3 py-2.5 text-sm font-medium text-[var(--text-primary)] [color-scheme:dark] disabled:opacity-50"
+            onChange={props.onMonthChange}
           />
 
           <div className="hidden h-11 items-center gap-2 whitespace-nowrap rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] px-4 sm:flex">

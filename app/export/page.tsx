@@ -1,6 +1,8 @@
 
 "use client";
 
+import ThemedSelect from "@/components/themed-select";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/services/client";
@@ -392,7 +394,7 @@ export default function ExportPage() {
                   <label className="mb-2 block text-sm font-medium text-gray-700">
                     Transaction Type
                   </label>
-                  <select
+                  <ThemedSelect
                     value={transactionType}
                     onChange={(event) =>
                       setTransactionType(event.target.value)
@@ -402,7 +404,7 @@ export default function ExportPage() {
                     <option value="all">All Transactions</option>
                     <option value="income">Income Only</option>
                     <option value="expense">Expenses Only</option>
-                  </select>
+                  </ThemedSelect>
                 </div>
               </div>
 

@@ -404,14 +404,6 @@ export default function Home() {
 
               </div>
 
-              {isCurrentMonth && !loading && (
-                <SafeToSpend
-                  month={activeMonth}
-                  moneyLeft={monthlySaving}
-                  spent={monthlyNetExpense}
-                />
-              )}
-
               <DashboardOverview
                 selectedMonth={selectedMonth}
                 setLoading={setLoading}
@@ -428,6 +420,14 @@ export default function Home() {
                 money={money}
               />
 
+              {isCurrentMonth && !loading && (
+                <SafeToSpend
+                  month={activeMonth}
+                  moneyLeft={monthlySaving}
+                  spent={monthlyNetExpense}
+                />
+              )}
+
               <DashboardCharts
                 chartPeriod={chartPeriod}
                 setChartPeriod={setChartPeriod}
@@ -442,10 +442,6 @@ export default function Home() {
                 money={money}
               />
 
-              <div className="flex flex-col justify-between gap-2 pb-3 text-xs text-[#A1AAB7] sm:flex-row">
-                <p>© 2026 Polarbear Finance</p>
-                <p>Made for better financial clarity. 🐻‍❄️</p>
-              </div>
             </div>
 
             <PageSections />

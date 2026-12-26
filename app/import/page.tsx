@@ -1,6 +1,8 @@
 
 "use client";
 
+import ThemedSelect from "@/components/themed-select";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/services/client";
@@ -817,7 +819,7 @@ export default function ImportPage() {
           {label} {required && "*"}
         </label>
 
-        <select
+        <ThemedSelect
           value={mapping[field]}
           onChange={(event) =>
             setMapping({
@@ -834,7 +836,7 @@ export default function ImportPage() {
               {header}
             </option>
           ))}
-        </select>
+        </ThemedSelect>
       </div>
     );
   }
@@ -906,7 +908,7 @@ export default function ImportPage() {
                     Payment Account
                   </label>
 
-                  <select
+                  <ThemedSelect
                     value={selectedAccount}
                     onChange={(event) =>
                       setSelectedAccount(event.target.value)
@@ -920,7 +922,7 @@ export default function ImportPage() {
                         {account.name}
                       </option>
                     ))}
-                  </select>
+                  </ThemedSelect>
                 </div>
 
                 <label className="flex cursor-pointer flex-col items-center rounded-2xl border-2 border-dashed border-blue-200 bg-blue-50/40 px-6 py-12 text-center transition hover:border-blue-400 hover:bg-blue-50">

@@ -1,5 +1,7 @@
 "use client";
 
+import ThemedSelect from "@/components/themed-select";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/services/client";
@@ -419,7 +421,7 @@ export default function CategoriesPage() {
                   Category type
                 </label>
 
-                <select
+                <ThemedSelect
                   value={type}
                   onChange={(event) =>
                     setType(event.target.value as "income" | "expense")
@@ -429,7 +431,7 @@ export default function CategoriesPage() {
                 >
                   <option value="expense">Expense</option>
                   <option value="income">Income</option>
-                </select>
+                </ThemedSelect>
 
                 {editingCategory && (
                   <p className="mt-2 text-xs text-[var(--text-muted)]">

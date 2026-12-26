@@ -1,6 +1,8 @@
 
 "use client";
 
+import ThemedSelect from "@/components/themed-select";
+
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/services/client";
@@ -379,7 +381,7 @@ export default function SettingsPage() {
                     <label className="mb-2 block text-sm font-medium text-gray-700">
                       Currency
                     </label>
-                    <select
+                    <ThemedSelect
                       value={profile.currency}
                       onChange={(event) =>
                         setProfile({
@@ -393,14 +395,14 @@ export default function SettingsPage() {
                       <option value="USD">USD ($) - US Dollar</option>
                       <option value="EUR">EUR (€) - Euro</option>
                       <option value="GBP">GBP (£) - British Pound</option>
-                    </select>
+                    </ThemedSelect>
                   </div>
 
                   <div>
                     <label className="mb-2 block text-sm font-medium text-gray-700">
                       Timezone
                     </label>
-                    <select
+                    <ThemedSelect
                       value={profile.timezone}
                       onChange={(event) =>
                         setProfile({
@@ -420,7 +422,7 @@ export default function SettingsPage() {
                       <option value="America/New_York">
                         America/New_York
                       </option>
-                    </select>
+                    </ThemedSelect>
                   </div>
 
                   <div className="flex items-end">
@@ -608,7 +610,7 @@ export default function SettingsPage() {
                 <label className="mb-2 block text-sm font-medium text-gray-700">
                   Account Type
                 </label>
-                <select
+                <ThemedSelect
                   value={accountType}
                   onChange={(event) => setAccountType(event.target.value)}
                   className={inputClass}
@@ -620,7 +622,7 @@ export default function SettingsPage() {
                   <option value="cash">Cash</option>
                   <option value="wallet">Digital Wallet</option>
                   <option value="other">Other</option>
-                </select>
+                </ThemedSelect>
               </div>
 
               <div>

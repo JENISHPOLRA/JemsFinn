@@ -1,3 +1,5 @@
+
+import ThemedSelect from "@/components/themed-select";
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from "recharts";
 import Link from "next/link";
 import { ArrowUpRight, ArrowDownLeft, ArrowRight, ChartNoAxesCombined, Wallet } from "lucide-react";
@@ -77,7 +79,7 @@ export function DashboardCharts(props: DashboardChartsProps) {
             </div>
           </div>
 
-          <select
+          <ThemedSelect
             value={chartPeriod}
             onChange={(event) => setChartPeriod(event.target.value)}
             className="max-w-full rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] px-3 py-2.5 text-xs font-medium text-[var(--text-primary)] outline-none transition focus:border-[var(--accent)]"
@@ -86,7 +88,7 @@ export function DashboardCharts(props: DashboardChartsProps) {
             <option value="6">Last 6 months</option>
             <option value="12">Last 12 months</option>
             <option value="custom">Custom range</option>
-          </select>
+          </ThemedSelect>
         </div>
 
         {chartPeriod === "custom" && (

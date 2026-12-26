@@ -1,6 +1,8 @@
 
 "use client";
 
+import ThemedSelect from "@/components/themed-select";
+
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
 import { createClient } from "@/lib/services/client";
@@ -263,7 +265,7 @@ export default function AddTransactionDialog({
               <label className="mb-2 block text-sm font-medium text-black">
                 Category
               </label>
-              <select
+              <ThemedSelect
                 value={categoryId}
                 onChange={(event) => setCategoryId(event.target.value)}
                 className="w-full rounded-xl border border-gray-200 px-3 py-3 text-sm text-black outline-none focus:border-blue-500"
@@ -275,7 +277,7 @@ export default function AddTransactionDialog({
                     {category.name}
                   </option>
                 ))}
-              </select>
+              </ThemedSelect>
             </div>
           </div>
 
@@ -284,7 +286,7 @@ export default function AddTransactionDialog({
               <label className="mb-2 block text-sm font-medium text-black">
                 Payment account
               </label>
-              <select
+              <ThemedSelect
                 value={accountId}
                 onChange={(event) => setAccountId(event.target.value)}
                 className="w-full rounded-xl border border-gray-200 px-3 py-3 text-sm text-black outline-none focus:border-blue-500"
@@ -296,14 +298,14 @@ export default function AddTransactionDialog({
                     {account.name}
                   </option>
                 ))}
-              </select>
+              </ThemedSelect>
             </div>
 
             <div>
               <label className="mb-2 block text-sm font-medium text-black">
                 Payment method
               </label>
-              <select
+              <ThemedSelect
                 value={paymentMethod}
                 onChange={(event) => setPaymentMethod(event.target.value)}
                 className="w-full rounded-xl border border-gray-200 px-3 py-3 text-sm text-black outline-none focus:border-blue-500"
@@ -314,7 +316,7 @@ export default function AddTransactionDialog({
                 <option value="Bank Transfer">Bank Transfer</option>
                 <option value="Cash">Cash</option>
                 <option value="Other">Other</option>
-              </select>
+              </ThemedSelect>
             </div>
           </div>
 

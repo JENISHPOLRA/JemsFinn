@@ -298,3 +298,7 @@ html.dark main :is(input, select, textarea) { background-color: var(--surface-se
 .pb-dialog button:is(.hover\:bg-gray-50, .hover\:bg-gray-100, .hover\:bg-\[\#F7F9FC\], .hover\:bg-\[\#F3F5F8\]):hover { background: #2a2736; }
 .pb-dialog button.bg-\[\#2563EB\], .pb-dialog button.bg-\[\#2563EB\] * { background-color: var(--accent); color: #15120a; }
 .pb-dialog .text-red-500, .pb-dialog .text-red-600 { color: #f87171; }
+
+/* themed dropdown buttons */
+.pb-select { background: var(--surface-secondary); color: var(--text-primary); border-color: var(--border); padding-right: 0.875rem; }
+.pb-dialog button.pb-select { background: #22202c; width: 100%; }

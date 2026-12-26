@@ -1,5 +1,7 @@
 "use client";
 
+import ThemedSelect from "@/components/themed-select";
+
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { createClient } from "@/lib/services/client";
@@ -190,7 +192,7 @@ export default function TransactionsPage() {
     current ? (
       <span>{getCategory(current)}</span> // already chosen: locked
     ) : (
-    <select
+    <ThemedSelect
       aria-label={`Category for ${merchant}`}
       value={current ?? ""}
       onChange={(event) => changeCategory(id, merchant, event.target.value)}
@@ -206,7 +208,7 @@ export default function TransactionsPage() {
             {category.name}
           </option>
         ))}
-    </select>
+    </ThemedSelect>
     );
 
   const totalIncome = filteredTransactions
@@ -357,7 +359,7 @@ export default function TransactionsPage() {
               />
             </div>
 
-            <select
+            <ThemedSelect
               value={typeFilter}
               onChange={(event) => setTypeFilter(event.target.value)}
               className="min-w-[150px] rounded-xl border border-[var(--border)] bg-[var(--background)] px-4 py-3 text-sm text-[var(--foreground)] outline-none transition focus:border-[var(--accent)] focus:ring-2 focus:ring-[var(--accent)]/10"
@@ -365,7 +367,7 @@ export default function TransactionsPage() {
               <option value="all">All types</option>
               <option value="expense">Expenses</option>
               <option value="income">Income</option>
-            </select>
+            </ThemedSelect>
           </div>
 
           {/* Desktop table */}
