@@ -6,8 +6,8 @@ import { useEffect, useRef, useState } from "react";
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const LONG = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
-/** value and onChange use "YYYY-MM" */
-export default function MonthPicker({ value, onChange }: { value: string; onChange: (month: string) => void }) {
+/** value and onChange use "YYYY-MM". compact = icon only, opens upward (phone bottom bar) */
+export default function MonthPicker({ value, onChange, compact = false }: { value: string; onChange: (month: string) => void; compact?: boolean }) {
   const [open, setOpen] = useState(false);
   const [year, setYear] = useState(2000);
   const ref = useRef<HTMLDivElement>(null);
@@ -33,25 +33,29 @@ export default function MonthPicker({ value, onChange }: { value: string; onChan
   const arrow = "rounded-lg p-2 text-[var(--accent)] hover:bg-[var(--surface-hover)]";
 
   return (
-    <div ref={ref} className="relative shrink-0">
+    <div ref={ref} className={compact ? "flex flex-1 justify-center" : "relative shrink-0"}>
       <button
         type="button"
         disabled={!value}
-        aria-label="Month to view"
+        aria-label={compact && value ? `Month to view: ${LONG[m - 1]} ${y}` : "Month to view"}
         aria-expanded={open}
         onClick={() => {
           setYear(y);
           setOpen(!open);
         }}
-        className="flex h-11 items-center gap-2 whitespace-nowrap rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] px-3 text-sm font-medium text-[var(--text-primary)] disabled:opacity-50 sm:w-[185px] sm:justify-between sm:px-4"
+        className={compact
+          ? "flex h-12 w-12 items-center justify-center rounded-full text-[var(--text-primary)] transition active:scale-90 aria-expanded:bg-white/10 disabled:opacity-50"
+          : "flex h-11 items-center gap-2 whitespace-nowrap rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] px-3 text-sm font-medium text-[var(--text-primary)] disabled:opacity-50 sm:w-[185px] sm:justify-between sm:px-4"}
       >
+        {compact ? <CalendarDays size={25} strokeWidth={1.8} /> : <>
         <span className="sm:hidden">{value ? `${MONTHS[m - 1]} ${y}` : "Month"}</span>
         <span className="hidden sm:inline">{value ? `${LONG[m - 1]} ${y}` : "Month"}</span>
         <CalendarDays size={16} className="text-[var(--accent)]" />
+        </>}
       </button>
 
       {open && (
-        <div className="absolute right-0 top-full z-50 mt-2 w-64 rounded-2xl border border-[var(--border)] bg-[#16151e] p-3 shadow-2xl">
+        <div className={`absolute z-50 w-64 border border-[var(--border)] bg-[#16151e] p-3 shadow-2xl ${compact ? "bottom-full left-1/2 mb-3 -translate-x-1/2 rounded-[20px]" : "right-0 top-full mt-2 rounded-2xl"}`}>
           <div className="flex items-center justify-between">
             <button type="button" aria-label="Previous year" onClick={() => setYear(year - 1)} className={arrow}>
               <ChevronLeft size={16} />

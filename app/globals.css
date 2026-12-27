@@ -312,7 +312,7 @@ html.dark.pb-day {
   --border-soft: #d8ccb0;
 }
 /* cards, header, menus and pop-ups stay dark, so their text stays light */
-html.dark.pb-day :is(header, .rounded-xl, .rounded-2xl, .rounded-3xl, .pb-dialog, [role="listbox"]) {
+html.dark.pb-day :is(header, .pb-tabbar, .rounded-xl, .rounded-2xl, .rounded-3xl, .pb-dialog, [role="listbox"]) {
   --text-primary: #f5f0e3;
   --text-secondary: #cfc6b2;
   --text-muted: #a0988a;
@@ -373,4 +373,11 @@ main, main :is(h1, h2, h3, p, span, label) { transition: color 300ms ease; }
 
 @media (prefers-reduced-motion: reduce) {
   .pb-gold, .pb-glow, .pb-ticker-track, main :is(.rounded-2xl, .rounded-3xl) { animation: none !important; }
+}
+
+/* phones: nothing may be wider than the screen, or the whole page shifts
+   and the bottom bar drops out of view. The ticker matches the page's 20px padding. */
+@media (max-width: 639px) {
+  main.pb-page { overflow-x: clip; }
+  .pb-ticker { margin-inline: -1.25rem; }
 }

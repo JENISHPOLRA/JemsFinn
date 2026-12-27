@@ -348,7 +348,7 @@ export default function Home() {
 
   return (
     <>
-      <main className="pb-page min-h-screen text-[var(--text-primary)]">
+      <main className="pb-page min-h-screen pb-28 md:pb-0 text-[var(--text-primary)]">
         <div className="flex min-h-screen">
           <DashboardSidebar
             loading={loading}
@@ -476,15 +476,15 @@ export default function Home() {
         onClick={() => setShowAddTransaction(true)}
         aria-label="Add transaction"
         title="Add transaction"
-        className="fixed bottom-6 right-6 z-30 flex h-14 w-14 items-center justify-center rounded-full bg-[var(--accent)] text-[#15120a] shadow-2xl transition hover:bg-[var(--accent-hover)]"
+        className="fixed bottom-6 right-6 z-30 hidden md:flex h-14 w-14 items-center justify-center rounded-full bg-[var(--accent)] text-[#15120a] shadow-2xl transition hover:bg-[var(--accent-hover)]"
       >
         <Plus size={26} />
       </button>
 
-      {/* phones: today's spending sits above the + button */}
+      {/* phones: today's spending sits above the bottom bar */}
       <TodayExpense
         transactions={dashboardData?.transactions ?? []}
-        className="fixed bottom-24 right-4 z-30 flex h-10 bg-[#16151e] shadow-2xl md:hidden"
+        className="fixed bottom-[calc(max(env(safe-area-inset-bottom),12px)+76px)] right-5 z-30 flex h-10 bg-[#16151e] shadow-2xl md:hidden"
       />
 
       <Intro />
