@@ -12,6 +12,7 @@ import DashboardOverview from "@/components/dashboard/dashboard-overview";
 import { DashboardCharts } from "@/components/dashboard/dashboard-activity";
 import SafeToSpend from "@/components/dashboard/safe-to-spend";
 import { setViewMonth } from "@/lib/month-store";
+import TodayExpense from "@/components/today-expense";
 import PageSections from "@/components/page-sections";
 import MonthlyBalanceModal from "@/components/dashboard/monthly-balance-modal";
 
@@ -357,6 +358,7 @@ export default function Home() {
           {/* Main content */}
           <section className="min-w-0 flex-1">
                         <DashboardHeader
+              transactions={dashboardData?.transactions ?? []}
               selectedMonth={selectedMonth}
               onMonthChange={(month: string) => {
                 setLoading(true);
@@ -474,6 +476,12 @@ export default function Home() {
       >
         <Plus size={26} />
       </button>
+
+      {/* phones: today's spending sits above the + button */}
+      <TodayExpense
+        transactions={dashboardData?.transactions ?? []}
+        className="fixed bottom-24 right-4 z-30 flex h-10 bg-[#16151e] shadow-2xl md:hidden"
+      />
 
       {/* Add transaction dialog */}
       {showAddTransaction && (

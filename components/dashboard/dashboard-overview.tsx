@@ -11,6 +11,20 @@ export default function DashboardOverview(props: any) {
     <section className="space-y-5">
       <div className="grid gap-4 md:grid-cols-3">
         <SummaryCard
+          title="Monthly Expense"
+          value={loading ? "Loading..." : money(monthlyNetExpense)}
+          note={`Net outflow in ${getMonthLabel(activeMonth)}`}
+          icon={<ChartNoAxesCombined size={20} strokeWidth={1.7} />}
+          tone="expense"
+        />
+        <SummaryCard
+          title="Monthly Saving"
+          value={loading ? "Loading..." : monthlySaving === null ? "Not available" : money(monthlySaving)}
+          note="Balance minus monthly expense"
+          icon={<Wallet size={20} strokeWidth={1.7} />}
+          tone="saving"
+        />
+        <SummaryCard
           title="Monthly Balance"
           value={loading ? "Loading..." : monthlyBalance === null ? "Not set" : money(monthlyBalance)}
           note={
@@ -24,22 +38,6 @@ export default function DashboardOverview(props: any) {
           onClick={openBalanceModal}
           action={monthlyBalance !== null ? <LockKeyhole size={14} /> : <ArrowUpRight size={15} />}
           featured
-        />
-
-        <SummaryCard
-          title="Monthly Expense"
-          value={loading ? "Loading..." : money(monthlyNetExpense)}
-          note={`Net outflow in ${getMonthLabel(activeMonth)}`}
-          icon={<ChartNoAxesCombined size={20} strokeWidth={1.7} />}
-          tone="expense"
-        />
-
-        <SummaryCard
-          title="Monthly Saving"
-          value={loading ? "Loading..." : monthlySaving === null ? "Not available" : money(monthlySaving)}
-          note="Balance minus monthly expense"
-          icon={<Wallet size={20} strokeWidth={1.7} />}
-          tone="saving"
         />
       </div>
     </section>

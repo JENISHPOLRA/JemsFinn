@@ -1,5 +1,6 @@
 "use client";
 
+import TodayExpense from "@/components/today-expense";
 import MonthPicker from "@/components/month-picker";
 import LogoutButton from "@/components/logout-button";
 import { House, ReceiptText,  Tags, Download, Upload, Settings, ChevronDown,
@@ -105,6 +106,8 @@ export function DashboardHeader(props: any) {
         </nav>
 
         <div className="ml-auto flex shrink-0 items-center gap-2 sm:gap-4">
+          <TodayExpense transactions={props.transactions ?? []} className="hidden h-11 bg-[var(--surface-secondary)] md:flex" />
+
           <MonthPicker
             value={props.selectedMonth ? props.selectedMonth.slice(0, 7) : ""}
             onChange={props.onMonthChange}
