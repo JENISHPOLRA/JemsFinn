@@ -302,3 +302,75 @@ html.dark main :is(input, select, textarea) { background-color: var(--surface-se
 /* themed dropdown buttons */
 .pb-select { background: var(--surface-secondary); color: var(--text-primary); border-color: var(--border); padding-right: 0.875rem; }
 .pb-dialog button.pb-select { background: #22202c; width: 100%; }
+
+/* Daylight half of the scrolling background: text on the open page turns dark */
+html.dark.pb-day {
+  --text-primary: #1d1a14;
+  --text-secondary: #4a4334;
+  --text-muted: #665d4a;
+  --accent: #7a5a17;
+  --border-soft: #d8ccb0;
+}
+/* cards, header, menus and pop-ups stay dark, so their text stays light */
+html.dark.pb-day :is(header, .rounded-xl, .rounded-2xl, .rounded-3xl, .pb-dialog, [role="listbox"]) {
+  --text-primary: #f5f0e3;
+  --text-secondary: #cfc6b2;
+  --text-muted: #a0988a;
+  --accent: #d8b56a;
+  --border-soft: #2e2a24;
+  color: var(--text-primary);
+}
+html.dark.pb-day { --surface: #16151e; --surface-secondary: #22202c; }
+main, main :is(h1, h2, h3, p, span, label) { transition: color 300ms ease; }
+
+/* =========================================
+   SHOWTIME: giant numbers, ticker, intro
+========================================= */
+.pb-gold {
+  background: linear-gradient(100deg, #b8862f 0%, #ffe9b0 25%, #d8a847 45%, #fff6d8 60%, #b8862f 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  animation: pb-shine 5s linear infinite;
+}
+@keyframes pb-shine { to { background-position: -250% 0; } }
+
+.pb-intro {
+  position: fixed; inset: 0; z-index: 200;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
+  background: #07070c;
+  transition: transform 700ms cubic-bezier(.8, 0, .2, 1);
+}
+.pb-intro[data-done="true"] { transform: translateY(-100%); }
+
+.pb-ticker {
+  overflow: hidden; margin: 1.5rem -2rem; padding: .9rem 0;
+  background: #d8b56a; color: #15120a; font-size: .85rem; font-weight: 700;
+  transform: rotate(-1.5deg);
+}
+.pb-ticker-track { display: flex; width: max-content; white-space: nowrap; animation: pb-run 30s linear infinite; }
+.pb-ticker:hover .pb-ticker-track { animation-play-state: paused; }
+@keyframes pb-run { to { transform: translateX(-50%); } }
+
+/* a card with a turning light around its edge */
+@property --pb-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+.pb-glow { border: 2px solid transparent !important;
+  background: linear-gradient(#13121a, #13121a) padding-box,
+              conic-gradient(from var(--pb-angle), #3a3222, #ffe9b0, #3a3222 30%, #3a3222 60%, #19c08c, #3a3222) border-box !important;
+  animation: pb-turn 6s linear infinite; }
+@keyframes pb-turn { to { --pb-angle: 360deg; } }
+
+/* cards swing up in 3D as they enter the screen */
+@supports (animation-timeline: view()) {
+  main :is(.rounded-2xl, .rounded-3xl):not(.pb-glow) {
+    animation: pb-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 60%;
+  }
+}
+@keyframes pb-rise { from { opacity: 0; translate: 0 60px; scale: .92; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .pb-gold, .pb-glow, .pb-ticker-track, main :is(.rounded-2xl, .rounded-3xl) { animation: none !important; }
+}

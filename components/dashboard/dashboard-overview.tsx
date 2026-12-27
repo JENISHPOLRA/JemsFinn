@@ -1,3 +1,4 @@
+import { CountUp } from "@/components/dashboard/show";
 import { Wallet, ChartNoAxesCombined, ArrowUpRight, LockKeyhole } from "lucide-react";
 
 export default function DashboardOverview(props: any) {
@@ -9,13 +10,14 @@ export default function DashboardOverview(props: any) {
 
   return (
     <section className="space-y-5">
-      <div className="grid gap-4 md:grid-cols-3">
+      <div className="grid gap-4 md:grid-cols-2">
         <SummaryCard
           title="Monthly Expense"
           value={loading ? "Loading..." : money(monthlyNetExpense)}
           note={`Net outflow in ${getMonthLabel(activeMonth)}`}
           icon={<ChartNoAxesCombined size={20} strokeWidth={1.7} />}
           tone="expense"
+          hero
         />
         <SummaryCard
           title="Monthly Saving"
@@ -53,7 +55,9 @@ function SummaryCard({
   onClick,
   featured = false,
   tone = "default",
+  hero = false,
 }: {
+  hero?: boolean;
   title: string;
   value: string;
   note: string;
@@ -80,8 +84,12 @@ function SummaryCard({
       </div>
 
       <div className="mt-6">
-        <h3 className="break-words text-[25px] font-semibold tracking-tight text-[var(--text-primary)] sm:text-[27px]">
-          {value}
+        <h3
+          className={`break-words font-black tabular-nums leading-none tracking-tighter ${
+            hero ? "pb-gold py-2 text-[clamp(3.5rem,13vw,11rem)]" : "text-[clamp(2.5rem,5vw,4.5rem)] text-[var(--text-primary)]"
+          }`}
+        >
+          <CountUp text={value} />
         </h3>
         <p className="mt-2 flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
           {note}
@@ -93,7 +101,16 @@ function SummaryCard({
 
   return (
     <div
-      className={`min-w-0 rounded-2xl border p-5 transition-all duration-200 sm:p-6 ${
+      // the card leans towards your mouse
+      onPointerMove={(e) => {
+        if (e.pointerType !== "mouse") return;
+        const box = e.currentTarget.getBoundingClientRect();
+        const x = (e.clientX - box.left) / box.width - 0.5;
+        const y = (e.clientY - box.top) / box.height - 0.5;
+        e.currentTarget.style.transform = `perspective(900px) rotateX(${-y * 7}deg) rotateY(${x * 7}deg)`;
+      }}
+      onPointerLeave={(e) => (e.currentTarget.style.transform = "")}
+      className={`${hero ? "pb-glow md:col-span-2" : ""} min-w-0 rounded-2xl border p-5 transition-all duration-200 sm:p-6 ${
         featured
           ? "border-[var(--accent)]/35 bg-[var(--surface)] shadow-[var(--shadow)] hover:border-[var(--accent)]/60"
           : "border-[var(--border-soft)] bg-[var(--surface)] shadow-[var(--shadow)] hover:-translate-y-0.5 hover:border-[var(--border)]"

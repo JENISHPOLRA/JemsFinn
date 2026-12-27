@@ -13,6 +13,7 @@ import { DashboardCharts } from "@/components/dashboard/dashboard-activity";
 import SafeToSpend from "@/components/dashboard/safe-to-spend";
 import { setViewMonth } from "@/lib/month-store";
 import TodayExpense from "@/components/today-expense";
+import { Intro, Ticker } from "@/components/dashboard/show";
 import PageSections from "@/components/page-sections";
 import MonthlyBalanceModal from "@/components/dashboard/monthly-balance-modal";
 
@@ -422,6 +423,8 @@ export default function Home() {
                 money={money}
               />
 
+              <Ticker transactions={dashboardData?.transactions ?? []} money={money} />
+
               {isCurrentMonth && !loading && (
                 <SafeToSpend
                   month={activeMonth}
@@ -429,6 +432,7 @@ export default function Home() {
                   spent={monthlyNetExpense}
                 />
               )}
+
 
               <DashboardCharts
                 chartPeriod={chartPeriod}
@@ -482,6 +486,8 @@ export default function Home() {
         transactions={dashboardData?.transactions ?? []}
         className="fixed bottom-24 right-4 z-30 flex h-10 bg-[#16151e] shadow-2xl md:hidden"
       />
+
+      <Intro />
 
       {/* Add transaction dialog */}
       {showAddTransaction && (
