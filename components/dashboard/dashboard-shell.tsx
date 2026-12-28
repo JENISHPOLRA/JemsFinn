@@ -1,10 +1,13 @@
 "use client";
 
+import { FEATURES } from "@/lib/features";
+import { wrappedMonth } from "@/components/wow/wow";
+
 import TodayExpense from "@/components/today-expense";
 import MonthPicker from "@/components/month-picker";
 import LogoutButton from "@/components/logout-button";
 import { House, ReceiptText,  Tags, Download, Upload, Settings, ChevronDown,
-  Ellipsis, Wallet, Plus } from "lucide-react";
+  Ellipsis, Wallet, Plus, Repeat } from "lucide-react";
 import { useActiveSection } from "@/components/page-sections";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -24,7 +27,11 @@ export function DashboardSidebar(_props: any) {
   return null;
 }
 
-function ProfileMenu({ mobile = false }: { mobile?: boolean }) {
+function lastMonth() {
+  return new Date(new Date().getFullYear(), new Date().getMonth() - 1, 15).toLocaleDateString("en-CA").slice(0, 7);
+}
+
+function ProfileMenu({ mobile = false, totalSaving }: { mobile?: boolean; totalSaving?: string }) {
   const [otherOpen, setOtherOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const profileRef = useRef<HTMLDivElement>(null);
@@ -64,6 +71,28 @@ function ProfileMenu({ mobile = false }: { mobile?: boolean }) {
                   </p>
                 </div>
 
+                {totalSaving !== undefined && (
+                  <div className="mx-1 my-2 flex items-center justify-between gap-3 rounded-xl border border-[var(--border)] px-3 py-3">
+                    <span className="flex items-center gap-2 text-xs uppercase tracking-wider text-[var(--text-muted)]">
+                      <Wallet size={16} className="text-[var(--accent)]" />
+                      Total saving
+                    </span>
+                    <span className="text-base font-bold text-[var(--text-primary)]">{totalSaving}</span>
+                  </div>
+                )}
+
+                {FEATURES.wrapped && (FEATURES.wrappedTest || wrappedMonth()) && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setProfileOpen(false);
+                      window.dispatchEvent(new CustomEvent("pb:wrapped", { detail: wrappedMonth() ?? lastMonth() }));
+                    }}
+                    className="flex w-full items-center gap-3 rounded-xl px-3 py-3 text-sm text-[var(--accent)]"
+                  >
+                    ✨ Monthly Wrapped
+                  </button>
+                )}
                 <Link
                   href="/settings"
                   onClick={() => setProfileOpen(false)}
@@ -83,6 +112,17 @@ function ProfileMenu({ mobile = false }: { mobile?: boolean }) {
                   Other
                   <ChevronDown size={15} className={`ml-auto transition-transform ${otherOpen ? "rotate-180" : ""}`} />
                 </button>
+
+                {otherOpen && FEATURES.subscriptions && (
+                  <button
+                    type="button"
+                    onClick={() => { setProfileOpen(false); window.dispatchEvent(new Event("pb:subs")); }}
+                    className="flex w-full items-center gap-3 rounded-xl py-2.5 pl-9 pr-3 text-sm text-[var(--text-secondary)] hover:bg-[var(--surface-hover)]"
+                  >
+                    <Repeat size={16} />
+                    Subscriptions
+                  </button>
+                )}
 
                 {otherOpen &&
                   otherNavigation.map(({ name, href, icon: Icon }) => (
@@ -199,7 +239,7 @@ export function DashboardHeader(props: any) {
         </button>
       </div>
 
-      <ProfileMenu key={current} mobile />
+      <ProfileMenu key={current} mobile totalSaving={money(finalizedTotalSaving)} />
     </nav>
     </>
   );

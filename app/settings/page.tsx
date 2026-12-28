@@ -1,6 +1,7 @@
 
 "use client";
 
+import { FEATURES } from "@/lib/features";
 import ThemedSelect from "@/components/themed-select";
 
 import { useEffect, useState } from "react";
@@ -341,6 +342,22 @@ export default function SettingsPage() {
           <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
             {error}
           </div>
+        )}
+
+        {FEATURES.appLock && (
+          <section className="flex items-center justify-between gap-4 rounded-2xl border border-gray-100 bg-white p-5 md:p-6">
+            <div>
+              <h2 className="font-semibold text-gray-900">App lock</h2>
+              <p className="mt-1 text-sm text-gray-500">PIN or Face ID on this device.</p>
+            </div>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event("pb:lock"))}
+              className="shrink-0 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-700 hover:bg-gray-50"
+            >
+              Manage
+            </button>
+          </section>
         )}
 
         {loading ? (

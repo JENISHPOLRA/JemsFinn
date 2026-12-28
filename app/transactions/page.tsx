@@ -324,7 +324,7 @@ export default function TransactionsPage() {
         <section className="overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--surface)] shadow-sm">
 
           {/* Panel heading */}
-          <div className="flex flex-col gap-4 border-b border-[var(--border)] p-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <div className="flex items-center justify-between gap-4 border-b border-[var(--border)] p-5 sm:px-6">
             <div>
               <h2 className="text-base font-semibold">All transactions</h2>
               <p className="mt-1 text-xs text-[var(--text-muted)]">
@@ -336,10 +336,11 @@ export default function TransactionsPage() {
               type="button"
               onClick={loadTransactions}
               disabled={loading}
-              className="inline-flex w-fit items-center gap-2 rounded-xl border border-[var(--border)] px-4 py-2.5 text-sm font-medium text-[var(--text-secondary)] transition hover:bg-[var(--surface-hover)] disabled:opacity-50"
+              aria-label="Refresh"
+              title="Refresh"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--border)] text-[var(--text-secondary)] transition hover:bg-[var(--surface-hover)] disabled:opacity-50"
             >
-              <RefreshCw size={15} className={loading ? "animate-spin" : ""} />
-              Refresh
+              <RefreshCw size={18} className={loading ? "animate-spin" : ""} />
             </button>
           </div>
 
@@ -499,11 +500,9 @@ export default function TransactionsPage() {
                       <p className="truncate text-sm font-semibold text-[var(--foreground)]">
                         {transaction.merchant}
                       </p>
-                      <p className="mt-1 truncate text-xs text-[var(--text-muted)]">
-                        {getCategory(transaction.category_id)} · {formatDate(transaction.transaction_date)}
-                      </p>
                       <p className="mt-1 text-xs text-[var(--text-muted)]">
-                        {transaction.payment_method ?? transaction.bank ?? "Manual entry"}
+                        {transaction.type === "income" && `${getCategory(transaction.category_id)} · `}
+                        {formatDate(transaction.transaction_date)} · {transaction.payment_method ?? transaction.bank ?? "Manual entry"}
                       </p>
                       {approveButton(transaction.id, transaction.status)}
                       {transaction.type === "expense" && (

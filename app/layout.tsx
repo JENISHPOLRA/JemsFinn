@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import AppLock from "@/components/app-lock";
+import { FEATURES } from "@/lib/features";
 import PolarBackground from "@/components/polar-background";
 import AnimatedFavicon from "@/components/animated-favicon";
 
@@ -17,6 +19,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Polarbear Finance",
   description: "A calmer way to manage your personal finances.",
+  appleWebApp: { capable: true, title: "Polarbear", statusBarStyle: "black" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -30,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <PolarBackground />
         <AnimatedFavicon />
-        {children}
+        {FEATURES.appLock ? <AppLock>{children}</AppLock> : children}
       </body>
     </html>
   );

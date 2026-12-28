@@ -381,3 +381,7 @@ main, main :is(h1, h2, h3, p, span, label) { transition: color 300ms ease; }
   main.pb-page { overflow-x: clip; }
   .pb-ticker { margin-inline: -1.25rem; }
 }
+
+/* app lock: offer a reload only if opening takes more than 5 seconds */
+.pb-late { visibility: hidden; animation: pb-late 0s 5s forwards; }
+@keyframes pb-late { to { visibility: visible; } }

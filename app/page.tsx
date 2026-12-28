@@ -14,6 +14,9 @@ import SafeToSpend from "@/components/dashboard/safe-to-spend";
 import { setViewMonth } from "@/lib/month-store";
 import TodayExpense from "@/components/today-expense";
 import { Intro, Ticker } from "@/components/dashboard/show";
+import { FEATURES } from "@/lib/features";
+import { Wrapped, CoinDrop, SwipeMonths, QuickAdd } from "@/components/wow/wow";
+import { Subscriptions } from "@/components/wow/subscriptions";
 import PageSections from "@/components/page-sections";
 import MonthlyBalanceModal from "@/components/dashboard/monthly-balance-modal";
 
@@ -72,6 +75,7 @@ export default function Home() {
   const [balanceMessage, setBalanceMessage] = useState("");
 
   const [showAddTransaction, setShowAddTransaction] = useState(false);
+  const [fullForm, setFullForm] = useState(false);
   const [chartPeriod, setChartPeriod] = useState("6");
 
   const monthlyBalance = dashboardData?.monthlyBalance ?? null;
@@ -338,13 +342,14 @@ export default function Home() {
           }).format(currentDate)
         );
 
+        if (hour >= 22 || hour < 5) return "Still up, Priyansh? 🌙";
         return hour < 12
-          ? "Good morning 👋"
+          ? "Rise and shine, Priyansh ☀️"
           : hour < 17
-            ? "Good afternoon 👋"
-            : "Good evening 👋";
+            ? "Hope your day’s going great, Priyansh 👋"
+            : "Good evening, Priyansh ✨";
       })()
-    : "Welcome 👋";
+    : "Welcome, Priyansh 👋";
 
   return (
     <>
@@ -490,11 +495,30 @@ export default function Home() {
       <Intro />
 
       {/* Add transaction dialog */}
-      {showAddTransaction && (
-        <AddTransactionDialog
+      {FEATURES.wrapped && <Wrapped transactions={dashboardData?.transactions ?? []} />}
+      {FEATURES.subscriptions && <Subscriptions transactions={dashboardData?.transactions ?? []} />}
+      {FEATURES.coinDrop && <CoinDrop />}
+      {FEATURES.swipeMonths && (
+        <SwipeMonths month={activeMonth} max={currentMonth} onChange={(m) => { setLoading(true); setSelectedMonth(getMonthStart(m)); }} />
+      )}
+      {FEATURES.quickAdd && showAddTransaction && !fullForm && window.innerWidth < 768 && (
+        <QuickAdd
           onClose={() => setShowAddTransaction(false)}
+          onMore={() => setFullForm(true)}
+          onSuccess={() => {
+            setShowAddTransaction(false);
+            window.dispatchEvent(new Event("pb:added"));
+            void refreshDashboard();
+          }}
+        />
+      )}
+
+      {showAddTransaction && (!FEATURES.quickAdd || fullForm || window.innerWidth >= 768) && (
+        <AddTransactionDialog
+          onClose={() => { setShowAddTransaction(false); setFullForm(false); }}
           onSuccess={async () => {
             setShowAddTransaction(false);
+            setFullForm(false);
             window.dispatchEvent(new Event("pb:added")); // refresh the Transactions list
             setLoading(true);
 

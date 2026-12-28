@@ -66,9 +66,9 @@ export function DashboardCharts(props: DashboardChartsProps) {
     <section className="grid min-w-0 gap-5 xl:grid-cols-[1.65fr_1fr]">
       {/* Financial overview */}
       <div className="min-w-0 rounded-2xl border border-[var(--border-soft)] bg-[var(--surface)] p-5 shadow-[var(--shadow)] sm:p-6">
-        <div className="flex flex-wrap items-start justify-between gap-4">
-          <div className="flex items-start gap-3">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex min-w-0 items-start gap-3">
+            <div className="hidden sm:flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[var(--accent-soft)] text-[var(--accent)]">
               <ChartNoAxesCombined size={19} strokeWidth={1.8} />
             </div>
             <div>
@@ -79,6 +79,7 @@ export function DashboardCharts(props: DashboardChartsProps) {
             </div>
           </div>
 
+          <div className="shrink-0">
           <ThemedSelect
             value={chartPeriod}
             onChange={(event) => setChartPeriod(event.target.value)}
@@ -89,6 +90,7 @@ export function DashboardCharts(props: DashboardChartsProps) {
             <option value="12">Last 12 months</option>
             <option value="custom">Custom range</option>
           </ThemedSelect>
+          </div>
         </div>
 
         {chartPeriod === "custom" && (
