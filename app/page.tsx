@@ -390,9 +390,8 @@ export default function Home() {
               <div className="flex min-h-[60vh] sm:min-h-[46vh] flex-col justify-between gap-4 sm:flex-row sm:items-start">
                 <div>
                   <p className="text-sm text-[#8A96A7]">{formattedDate}</p>
-                  <h2 className="mt-1 text-2xl font-bold tracking-tight sm:text-[28px]">
-                    {greeting}
-                  </h2>
+                  <h2 className="mt-1 text-4xl font-bold tracking-tight sm:text-5xl">
+                    {greeting.split("Jenish")[0]}<span className="text-5xl text-[#c2410c] sm:text-6xl">Jenish</span>{greeting.split("Jenish")[1]}</h2>
                   <p className="mt-1 text-sm text-[#8A96A7]">
                   </p>
 
