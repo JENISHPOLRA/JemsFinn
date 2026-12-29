@@ -3,7 +3,29 @@
 import { useEffect, useRef, useState } from "react";
 import { paintLake } from "@/components/lake-paint";
 import SkyScene from "@/components/sky-scene";
+import { usePathname } from "next/navigation";
 
+
+/** 0 until the overview is really on screen, then goes up each time you arrive there. */
+function useOverviewVisit() {
+  const path = usePathname();
+  const [visit, setVisit] = useState(0);
+
+  useEffect(() => {
+    if (path !== "/") return;
+    let there = false;
+    const timer = setInterval(() => {
+      // wait for the opening curtain and the PIN lock to get out of the way
+      if (document.querySelector('.pb-intro:not([data-done="true"]), [aria-label="App lock"]')) return;
+      const now = window.scrollY < window.innerHeight * 0.5;
+      if (now && !there) setVisit((v) => v + 1);
+      there = now;
+    }, 200);
+    return () => clearInterval(timer);
+  }, [path]);
+
+  return path === "/" ? visit : 0;
+}
 
 /** An all-black touring motorcycle parked by the lake. */
 function Bike() {
@@ -66,6 +88,7 @@ function Bike() {
 export default function PolarBackground() {
   const canvas = useRef<HTMLCanvasElement>(null);
   const veil = useRef<HTMLDivElement>(null);
+  const visit = useOverviewVisit();
 
   useEffect(() => {
     const el = canvas.current;
@@ -94,7 +117,7 @@ export default function PolarBackground() {
   return (
     <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 -z-10 h-lvh overflow-hidden">
       <canvas ref={canvas} className="h-full w-full" />
-      <Bike />
+      {visit > 0 && <Bike key={visit} />}
       <div ref={veil} className="absolute inset-0 bg-[#f7fbfc] opacity-5" />
       <SkyScene />
     </div>

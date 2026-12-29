@@ -55,3 +55,9 @@ peachworlds-reference/
 node_modules/
 .next/
 .env*
+
+node_modules/
+.next/
+.env*
+.vercel
+.DS_Store

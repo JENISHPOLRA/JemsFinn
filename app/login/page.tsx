@@ -2,13 +2,11 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { createClient } from "@/lib/services/client";
 import { Mail, Lock, ArrowRight, Loader2 } from "lucide-react";
 
 export default function LoginPage() {
-  const router = useRouter();
   const supabase = createClient();
 
   const [isSignup, setIsSignup] = useState(false);
@@ -34,8 +32,8 @@ export default function LoginPage() {
         if (error) throw error;
 
         if (data.session) {
-          router.replace("/");
-          router.refresh();
+          window.location.replace("/");
+          return; // keep the spinner while the dashboard loads
         } else {
           setMessage(
             "Account created. Check your email to confirm your account before logging in."
@@ -49,14 +47,14 @@ export default function LoginPage() {
 
         if (error) throw error;
 
-        router.replace("/");
-        router.refresh();
+        window.location.replace("/");
+        return;
       }
+      setLoading(false);
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Something went wrong."
       );
-    } finally {
       setLoading(false);
     }
   }
