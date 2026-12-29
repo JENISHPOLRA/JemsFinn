@@ -53,7 +53,7 @@ export function Intro() {
   if (percent === null || percent >= 130) return null;
   return (
     <div aria-hidden className="pb-intro" data-done={percent >= 100}>
-      <span className="text-6xl">🐻‍❄️</span>
+      <img src="/logo.svg" alt="" className="h-20 w-20" />
       <span className="pb-gold text-8xl font-black tabular-nums">{Math.min(percent, 100)}%</span>
     </div>
   );

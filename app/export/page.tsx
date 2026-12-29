@@ -240,7 +240,7 @@ export default function ExportPage() {
       ];
     });
 
-    downloadCSV([headers, ...rows], "polarbear-categories.csv");
+    downloadCSV([headers, ...rows], "jemsfinn-categories.csv");
   }
 
   function exportAccounts() {
@@ -287,7 +287,7 @@ export default function ExportPage() {
         account.is_active ? "Yes" : "No",
       ]);
 
-      downloadCSV([headers, ...rows], "polarbear-payment-accounts.csv");
+      downloadCSV([headers, ...rows], "jemsfinn-payment-accounts.csv");
     } catch (err) {
       setError(
         err instanceof Error
@@ -443,7 +443,7 @@ export default function ExportPage() {
                   onClick={() =>
                     exportTransactions(
                       filteredTransactions,
-                      "polarbear-transactions.csv"
+                      "jemsfinn-transactions.csv"
                     )
                   }
                   className="flex items-center gap-2 rounded-xl bg-blue-600 px-5 py-3 text-sm font-medium text-white hover:bg-blue-700"

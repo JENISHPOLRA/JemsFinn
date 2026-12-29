@@ -3,7 +3,46 @@ import { NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 import { categoryFromKeywords } from "@/lib/services/categorize";
 
-const USER_ID = "56367976-ce1f-4ffe-b259-d176fb88c1e2";
+const USER_ID = process.env.GMAIL_USER_ID!;
+const BANK_NAME = process.env.GMAIL_BANK_NAME || "HDFC Bank";
+
+/** Every transaction, for the monthly tabs in Google Sheets. */
+export async function GET(request: Request) {
+  const secret = process.env.GMAIL_WEBHOOK_SECRET;
+  if (!secret || request.headers.get("authorization") !== `Bearer ${secret}`) {
+    return NextResponse.json({ error: "Unauthorized request" }, { status: 401 });
+  }
+
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const key = process.env.SUPABASE_SECRET_KEY;
+  if (!url || !key || !USER_ID) {
+    return NextResponse.json({ error: "Server configuration is incomplete" }, { status: 500 });
+  }
+
+  const supabase = createClient(url, key);
+  const transactions = [];
+
+  // Supabase returns at most 1000 rows at a time
+  for (let from = 0; ; from += 1000) {
+    const { data, error } = await supabase
+      .from("transactions")
+      .select("transaction_date, merchant, amount, type, payment_method, reference, source, status, notes, categories(name), payment_accounts(name)")
+      .eq("user_id", USER_ID)
+      .order("transaction_date", { ascending: false })
+      .order("id")
+      .range(from, from + 999);
+
+    if (error) {
+      console.error("Sheet export failed:", error.message);
+      return NextResponse.json({ error: "Could not read transactions" }, { status: 500 });
+    }
+
+    transactions.push(...data);
+    if (data.length < 1000) break;
+  }
+
+  return NextResponse.json({ transactions });
+}
 
 export async function POST(request: Request) {
   try {
@@ -22,7 +61,7 @@ export async function POST(request: Request) {
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const supabaseKey = process.env.SUPABASE_SECRET_KEY;
 
-    if (!supabaseUrl || !supabaseKey) {
+    if (!supabaseUrl || !supabaseKey || !USER_ID) {
       return NextResponse.json(
         { error: "Server configuration is incomplete" },
         { status: 500 }
@@ -106,12 +145,12 @@ export async function POST(request: Request) {
       }
     }
 
-    // 6. Find the HDFC payment account
+    // 6. Find the bank payment account
     const { data: account } = await supabase
       .from("payment_accounts")
       .select("id")
       .eq("user_id", USER_ID)
-      .eq("bank_name", "HDFC Bank")
+      .eq("bank_name", BANK_NAME)
       .eq("is_active", true)
       .limit(1)
       .maybeSingle();
@@ -157,7 +196,7 @@ export async function POST(request: Request) {
         category_id: categoryId,
         payment_account_id: account?.id ?? null,
         payment_method: "UPI",
-        bank: "HDFC Bank",
+        bank: BANK_NAME,
         reference: reference ? String(reference) : null,
         source: "gmail",
         status: transactionStatus,

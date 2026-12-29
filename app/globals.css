@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 /* =========================================
    POLARBEAR FINANCE — LINEN & MIDNIGHT
@@ -228,15 +229,15 @@ a:focus-visible {
    PREMIUM LAYER — obsidian & champagne gold
 ========================================= */
 html.dark {
-  --background: #07070c;
-  --surface: rgba(22, 21, 30, 0.82);
-  --surface-secondary: rgba(34, 32, 44, 0.85);
-  --surface-hover: #2a2736;
-  --border: #4a4030;
-  --border-soft: #2e2a24;
-  --accent: #d8b56a;
-  --accent-hover: #efd08a;
-  --accent-soft: #2c2618;
+  --background: #06161d;
+  --surface: rgba(11, 34, 43, 0.80);
+  --surface-secondary: rgba(20, 50, 61, 0.85);
+  --surface-hover: #1b3f4b;
+  --border: #2f5560;
+  --border-soft: #1f3b44;
+  --accent: #ff9152;
+  --accent-hover: #ffb07a;
+  --accent-soft: #3a2418;
 }
 
 /* let the 3D background show through these pages */
@@ -253,7 +254,7 @@ main .rounded-3xl {
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   main .rounded-2xl:hover,
   main .rounded-3xl:hover {
-    box-shadow: 0 16px 40px rgba(216, 181, 106, 0.12);
+    box-shadow: 0 16px 40px rgba(255, 145, 82, 0.14);
   }
 }
 
@@ -288,27 +289,27 @@ html.dark main :is(input, select, textarea) { background-color: var(--surface-se
 
 /* Dark pop-up forms */
 .pb-dialog { background: rgba(0, 0, 0, 0.7); }
-.pb-dialog .bg-white { background: #16151e; border: 1px solid var(--border); max-height: 90vh; overflow-y: auto; }
+.pb-dialog .bg-white { background: #0d242d; border: 1px solid var(--border); max-height: 90vh; overflow-y: auto; }
 .pb-dialog :is(h2, h3, h4, label, p, span, button, .text-black) { color: var(--text-primary); }
-.pb-dialog :is(input, select, textarea) { background: #22202c; color: #f7f2e6; border-color: var(--border); color-scheme: dark; }
+.pb-dialog :is(input, select, textarea) { background: #14323d; color: #f7f2e6; border-color: var(--border); color-scheme: dark; }
 .pb-dialog ::placeholder { color: #8f887a; }
-.pb-dialog :is(.bg-gray-100, .bg-\[\#F7F9FC\], .bg-\[\#EAF2FF\], .bg-red-50) { background: #22202c; }
-.pb-dialog :is(.bg-gray-100 button.bg-white) { background: #3a3424; }
+.pb-dialog :is(.bg-gray-100, .bg-\[\#F7F9FC\], .bg-\[\#EAF2FF\], .bg-red-50) { background: #14323d; }
+.pb-dialog :is(.bg-gray-100 button.bg-white) { background: #1d4a56; }
 .pb-dialog :is(.border-gray-200, .border-\[\#E9EDF3\], .border-\[\#E3E9F2\]) { border-color: var(--border); }
-.pb-dialog button:is(.hover\:bg-gray-50, .hover\:bg-gray-100, .hover\:bg-\[\#F7F9FC\], .hover\:bg-\[\#F3F5F8\]):hover { background: #2a2736; }
-.pb-dialog button.bg-\[\#2563EB\], .pb-dialog button.bg-\[\#2563EB\] * { background-color: var(--accent); color: #15120a; }
+.pb-dialog button:is(.hover\:bg-gray-50, .hover\:bg-gray-100, .hover\:bg-\[\#F7F9FC\], .hover\:bg-\[\#F3F5F8\]):hover { background: #1b3f4b; }
+.pb-dialog button.bg-\[\#2563EB\], .pb-dialog button.bg-\[\#2563EB\] * { background-color: var(--accent); color: #1c0d04; }
 .pb-dialog .text-red-500, .pb-dialog .text-red-600 { color: #f87171; }
 
 /* themed dropdown buttons */
 .pb-select { background: var(--surface-secondary); color: var(--text-primary); border-color: var(--border); padding-right: 0.875rem; }
-.pb-dialog button.pb-select { background: #22202c; width: 100%; }
+.pb-dialog button.pb-select { background: #14323d; width: 100%; }
 
 /* Daylight half of the scrolling background: text on the open page turns dark */
 html.dark.pb-day {
   --text-primary: #1d1a14;
   --text-secondary: #4a4334;
   --text-muted: #665d4a;
-  --accent: #7a5a17;
+  --accent: #a8420f;
   --border-soft: #d8ccb0;
 }
 /* cards, header, menus and pop-ups stay dark, so their text stays light */
@@ -316,18 +317,18 @@ html.dark.pb-day :is(header, .pb-tabbar, .rounded-xl, .rounded-2xl, .rounded-3xl
   --text-primary: #f5f0e3;
   --text-secondary: #cfc6b2;
   --text-muted: #a0988a;
-  --accent: #d8b56a;
-  --border-soft: #2e2a24;
+  --accent: #ff9152;
+  --border-soft: #1f3b44;
   color: var(--text-primary);
 }
-html.dark.pb-day { --surface: #16151e; --surface-secondary: #22202c; }
+html.dark.pb-day { --surface: #0d242d; --surface-secondary: #14323d; }
 main, main :is(h1, h2, h3, p, span, label) { transition: color 300ms ease; }
 
 /* =========================================
    SHOWTIME: giant numbers, ticker, intro
 ========================================= */
 .pb-gold {
-  background: linear-gradient(100deg, #b8862f 0%, #ffe9b0 25%, #d8a847 45%, #fff6d8 60%, #b8862f 100%);
+  background: linear-gradient(100deg, #e2622b 0%, #ffd9a8 25%, #ff8a3d 45%, #fff0dc 60%, #e2622b 100%);
   background-size: 250% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -339,14 +340,14 @@ main, main :is(h1, h2, h3, p, span, label) { transition: color 300ms ease; }
 .pb-intro {
   position: fixed; inset: 0; z-index: 200;
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem;
-  background: #07070c;
+  background: #06161d;
   transition: transform 700ms cubic-bezier(.8, 0, .2, 1);
 }
 .pb-intro[data-done="true"] { transform: translateY(-100%); }
 
 .pb-ticker {
   overflow: hidden; margin: 1.5rem -2rem; padding: .9rem 0;
-  background: #d8b56a; color: #15120a; font-size: .85rem; font-weight: 700;
+  background: #ff9152; color: #1c0d04; font-size: .85rem; font-weight: 700;
   transform: rotate(-1.5deg);
 }
 .pb-ticker-track { display: flex; width: max-content; white-space: nowrap; animation: pb-run 30s linear infinite; }
@@ -356,8 +357,8 @@ main, main :is(h1, h2, h3, p, span, label) { transition: color 300ms ease; }
 /* a card with a turning light around its edge */
 @property --pb-angle { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
 .pb-glow { border: 2px solid transparent !important;
-  background: linear-gradient(#13121a, #13121a) padding-box,
-              conic-gradient(from var(--pb-angle), #3a3222, #ffe9b0, #3a3222 30%, #3a3222 60%, #19c08c, #3a3222) border-box !important;
+  background: linear-gradient(#0b2029, #0b2029) padding-box,
+              conic-gradient(from var(--pb-angle), #14404a, #ffd9a8, #14404a 30%, #14404a 60%, #19c08c, #14404a) border-box !important;
   animation: pb-turn 6s linear infinite; }
 @keyframes pb-turn { to { --pb-angle: 360deg; } }
 
@@ -385,3 +386,114 @@ main, main :is(h1, h2, h3, p, span, label) { transition: color 300ms ease; }
 /* app lock: offer a reload only if opening takes more than 5 seconds */
 .pb-late { visibility: hidden; animation: pb-late 0s 5s forwards; }
 @keyframes pb-late { to { visibility: visible; } }
+
+/* =========================================
+   EXPEDITION: balloons and the flight route
+========================================= */
+.pb-float { animation: pb-float 9s ease-in-out infinite alternate; }
+@keyframes pb-float { to { translate: 0 -26px; } }
+.pb-plane {
+  offset-path: path("M-60 620 C 240 420, 420 640, 700 420 S 1120 140, 1500 260");
+  offset-rotate: auto;
+  animation: pb-fly 28s linear infinite;
+}
+@keyframes pb-fly { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@media (prefers-reduced-motion: reduce) {
+  .pb-float { animation: none; }
+  .pb-plane { animation: none; offset-distance: 45%; }
+}
+
+/* =========================================
+   LADAKH: light theme over Pangong Lake
+========================================= */
+html:root {
+  color-scheme: light;
+  --background: #eaf4f7;
+  --surface: rgba(255, 255, 255, 0.86);
+  --surface-secondary: rgba(236, 245, 247, 0.92);
+  --surface-hover: #dcedf1;
+  --foreground: #12303a;
+  --text-primary: #12303a;
+  --text-secondary: #35545e;
+  --text-muted: #4f6a73;
+  --border: #b4d0d8;
+  --border-soft: #d3e5e9;
+  --accent: #0b6f8a;
+  --accent-hover: #085a70;
+  --accent-soft: #d5edf2;
+  --income: #2c7a54;
+  --expense: #b04a3a;
+  --shadow: 0 8px 30px rgba(18, 48, 58, 0.12);
+}
+body { background: transparent; }
+html { background: var(--background); }
+.pb-gold { background-image: linear-gradient(100deg, #08455c 0%, #0f93ad 45%, #08455c 100%); }
+.pb-glow {
+  background: linear-gradient(#fff, #fff) padding-box,
+    conic-gradient(from var(--pb-angle), #c9e3e9, #0f93ad, #c9e3e9 30%, #c9e3e9 60%, #d9912f, #c9e3e9) border-box !important;
+}
+.pb-ticker { background: #0b6f8a; color: #fff; }
+.pb-dialog { background: rgba(10, 35, 45, 0.45); }
+.pb-dialog .bg-white { background: #fff; }
+.pb-dialog :is(input, select, textarea), .pb-dialog button.pb-select { background: #f1f8fa; color: #12303a; color-scheme: light; }
+.pb-dialog ::placeholder { color: #6b848c; }
+.pb-dialog :is(.bg-gray-100, .bg-\[\#F7F9FC\], .bg-\[\#EAF2FF\], .bg-red-50) { background: #eef6f8; }
+.pb-dialog :is(.bg-gray-100 button.bg-white) { background: #fff; }
+.pb-dialog button:is(.hover\:bg-gray-50, .hover\:bg-gray-100, .hover\:bg-\[\#F7F9FC\], .hover\:bg-\[\#F3F5F8\]):hover { background: #dcedf1; }
+.pb-dialog button.bg-\[\#2563EB\], .pb-dialog button.bg-\[\#2563EB\] * { color: #fff; }
+.pb-dialog .text-red-500, .pb-dialog .text-red-600 { color: #b42318; }
+.pb-intro { background: #eaf4f7; }
+
+/* =========================================
+   BIKE: rides in, stops by the lake, rides off
+========================================= */
+.pb-ride { animation: pb-ride 14s infinite; }
+@keyframes pb-ride {
+  0% { transform: translateX(-35vw); animation-timing-function: cubic-bezier(.3, .6, .4, 1); }
+  42% { transform: translateX(var(--park, 68vw)); }
+  66% { transform: translateX(var(--park, 68vw)); animation-timing-function: cubic-bezier(.6, 0, .8, .5); }
+  100% { transform: translateX(115vw); }
+}
+.pb-wheel { animation: pb-wheel 14s infinite; }
+@keyframes pb-wheel {
+  0% { rotate: 0deg; animation-timing-function: cubic-bezier(.3, .6, .4, 1); }
+  42% { rotate: 2880deg; }
+  66% { rotate: 2880deg; animation-timing-function: cubic-bezier(.6, 0, .8, .5); }
+  100% { rotate: 4680deg; }
+}
+.pb-bounce { animation: pb-bounce .28s ease-in-out infinite alternate; }
+@keyframes pb-bounce { to { translate: 0 1.8px; } }
+.pb-dust { animation: pb-dust .9s ease-out infinite; transform-box: fill-box; transform-origin: center; opacity: 0; }
+@keyframes pb-dust { 0% { opacity: .85; translate: 0 0; scale: .5; } 100% { opacity: 0; translate: -70px -18px; scale: 2.2; } }
+/* no dust while the bike is parked */
+.pb-dust-area { animation: pb-moving 14s step-end infinite; }
+@keyframes pb-moving { 0% { opacity: 1; } 40% { opacity: 0; } 66% { opacity: 1; } }
+.pb-beam { animation: pb-beam 14s step-end infinite; }
+@keyframes pb-beam { 0% { opacity: .35; } 46% { opacity: 0; } 50% { opacity: .5; } 53% { opacity: 0; } 56% { opacity: .5; } 59% { opacity: 0; } 63% { opacity: .35; } }
+@media (prefers-reduced-motion: reduce) {
+  .pb-ride { animation: none; transform: translateX(var(--park, 68vw)); }
+  .pb-wheel, .pb-bounce, .pb-dust, .pb-dust-area, .pb-beam { animation: none; }
+}
+
+/* phones: park a little to the left so the whole bike fits */
+@media (max-width: 639px) { .pb-ride { --park: 56vw; } }
+
+/* =========================================
+   HARIHAR FORT: the trek behind Transactions
+========================================= */
+#transactions { padding-top: 62vh; border-top: 0; }
+.hf-climb { animation: hf-climb 20s linear infinite; }
+@keyframes hf-climb { 0% { translate: 0 0; scale: 1; opacity: 0; } 6% { opacity: 1; } 94% { opacity: 1; } 100% { translate: -52px -286px; scale: .7; opacity: 0; } }
+.hf-scramble { animation: hf-scramble .55s steps(2, jump-none) infinite; }
+@keyframes hf-scramble { from { transform: rotate(-7deg); } to { transform: rotate(7deg) translateY(-2px); } }
+.hf-cloud { animation: hf-cloud 36s ease-in-out infinite alternate; }
+@keyframes hf-cloud { from { translate: -90px 0; } to { translate: 110px -8px; } }
+.hf-bird { animation: hf-bird 11s linear infinite; offset-path: path("M0 0a60 22 0 1 0 120 0a60 22 0 1 0 -120 0"); offset-rotate: 0deg; }
+@keyframes hf-bird { to { offset-distance: 100%; } }
+.hf-flag { animation: hf-flag .7s ease-in-out infinite alternate; transform-origin: 601px 61px; }
+@keyframes hf-flag { to { transform: skewY(8deg) scaleX(.86); } }
+@media (prefers-reduced-motion: reduce) {
+  .hf-climb, .hf-scramble, .hf-cloud, .hf-bird, .hf-flag { animation: none; }
+}
+/* a soft panel so the heading stays readable over the hills */
+#transactions > main { background: linear-gradient(rgba(244,249,249,0), rgba(244,249,249,.93) 24px); }

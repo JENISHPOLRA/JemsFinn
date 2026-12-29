@@ -56,7 +56,7 @@ export function Wrapped({ transactions }: { transactions: any[] }) {
     <>
       {s && (
         <div role="dialog" aria-label="Monthly Wrapped" onClick={(e) => { const next = e.clientX < window.innerWidth / 3 ? Math.max(0, i - 1) : i + 1; setI(next < slides.length ? next : -1); }}
-          className="!m-0 fixed inset-0 z-[60] flex cursor-pointer flex-col items-center justify-center bg-gradient-to-br from-[#2a2140] via-[#16151e] to-[#4a3a14] p-8 text-center text-[#f5f0dc]">
+          className="!m-0 fixed inset-0 z-[60] flex cursor-pointer flex-col items-center justify-center bg-gradient-to-br from-[#2a2140] via-[#0d242d] to-[#4a3a14] p-8 text-center text-[#f5f0dc]">
           <div className="absolute inset-x-4 top-4 flex gap-1">{slides.map((_, n) => <span key={n} className={`h-1 flex-1 rounded ${n <= i ? "bg-[#fff]" : "bg-[#fff]/25"}`} />)}</div>
           <button aria-label="Close" onClick={(e) => { e.stopPropagation(); setI(-1); }} className="absolute right-4 top-8 p-2 text-2xl">✕</button>
           <p className="text-lg opacity-70">{s[0]}</p>
@@ -85,7 +85,7 @@ export function CoinDrop() {
     addEventListener("pb:added", drop);
     return () => removeEventListener("pb:added", drop);
   }, []);
-  return <div ref={coin} aria-hidden className="pointer-events-none fixed left-0 top-0 z-[55] flex h-12 w-12 items-center justify-center rounded-full border-4 border-[#f4e3b0] bg-[#d8b56a] text-xl font-black text-[#15120a] opacity-0">₹</div>;
+  return <div ref={coin} aria-hidden className="pointer-events-none fixed left-0 top-0 z-[55] flex h-12 w-12 items-center justify-center rounded-full border-4 border-[#f4e3b0] bg-[#ff9152] text-xl font-black text-[#ffffff] opacity-0">₹</div>;
 }
 
 export function SwipeMonths({ month, max, onChange }: { month: string; max: string; onChange: (m: string) => void }) {
@@ -144,16 +144,16 @@ export function QuickAdd({ onClose, onSuccess, onMore }: { onClose: () => void; 
 
   return (
     <div role="dialog" aria-label="Quick add expense" className="fixed inset-0 z-50 flex items-end bg-black/60" onClick={onClose}>
-      <div onClick={(e) => e.stopPropagation()} className="w-full rounded-t-[28px] border-t border-white/15 bg-[#16151e] p-5 text-[#f5f0dc]">
+      <div onClick={(e) => e.stopPropagation()} className="w-full rounded-t-[28px] border-t border-black/10 bg-[#ffffff] p-5 text-[#12303a]">
         <p className="text-center text-5xl font-black">₹{amount || "0"}</p>
         <div className="my-4 flex gap-2 overflow-x-auto">
-          {cats.map((c) => <button key={c.id} onClick={() => setCat(c.id === cat ? "" : c.id)} aria-pressed={c.id === cat} className="shrink-0 rounded-full border border-white/15 px-4 py-2 text-sm aria-pressed:bg-[#d8b56a] aria-pressed:text-[#15120a]">{c.name}</button>)}
+          {cats.map((c) => <button key={c.id} onClick={() => setCat(c.id === cat ? "" : c.id)} aria-pressed={c.id === cat} className="shrink-0 rounded-full border border-black/10 px-4 py-2 text-sm aria-pressed:bg-[#ff9152] aria-pressed:text-[#ffffff]">{c.name}</button>)}
         </div>
         <div className="grid grid-cols-3 gap-2">
           {["1","2","3","4","5","6","7","8","9",".","0","⌫"].map((k) => <button key={k} onClick={() => press(k)} className="rounded-2xl bg-white/5 py-3 text-2xl active:bg-white/15">{k}</button>)}
         </div>
         {error && <p role="alert" className="mt-2 text-sm text-red-300">{error}</p>}
-        <button onClick={save} disabled={busy || !(Number(amount) > 0)} className="mt-3 w-full rounded-full bg-[#d8b56a] py-3 font-bold text-[#15120a] disabled:opacity-40">{busy ? "Saving…" : "Save expense"}</button>
+        <button onClick={save} disabled={busy || !(Number(amount) > 0)} className="mt-3 w-full rounded-full bg-[#ff9152] py-3 font-bold text-[#ffffff] disabled:opacity-40">{busy ? "Saving…" : "Save expense"}</button>
         <button onClick={onMore} className="mt-2 w-full py-2 text-sm opacity-70">More details or income</button>
       </div>
     </div>

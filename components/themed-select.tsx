@@ -91,7 +91,7 @@ export default function ThemedSelect({ value, onChange, children, className = ""
             onKeyDown={keys}
             onClick={(e) => e.stopPropagation()}
             style={{ left: box.left, width: box.width, top: box.top, bottom: box.bottom, maxHeight: box.max }}
-            className="fixed z-[100] overflow-y-auto rounded-xl border border-[var(--border)] bg-[#16151e] p-1.5 shadow-2xl"
+            className="fixed z-[100] overflow-y-auto rounded-xl border border-[var(--border)] bg-[#ffffff] p-1.5 shadow-2xl"
           >
             {options.map((o) => (
               <button

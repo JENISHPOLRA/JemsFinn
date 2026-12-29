@@ -38,18 +38,18 @@ export function Subscriptions({ transactions }: { transactions: any[] }) {
   const subs = findSubscriptions(transactions);
   return (
     <div role="dialog" aria-label="Subscriptions" onClick={() => setOpen(false)} className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 md:items-center">
-      <div onClick={(e) => e.stopPropagation()} className="max-h-[80vh] w-full max-w-md overflow-y-auto rounded-t-[28px] border border-white/15 bg-[#16151e] p-5 text-[#f5f0dc] md:rounded-[28px]">
+      <div onClick={(e) => e.stopPropagation()} className="max-h-[80vh] w-full max-w-md overflow-y-auto rounded-t-[28px] border border-black/10 bg-[#ffffff] p-5 text-[#12303a] md:rounded-[28px]">
         <div className="flex items-center justify-between"><h2 className="text-lg font-bold">Subscriptions</h2><button aria-label="Close" onClick={() => setOpen(false)} className="p-2">✕</button></div>
         {!subs.length && <p className="py-6 text-sm opacity-70">No repeating payments found yet. They show up after a shop is paid on a steady cycle.</p>}
         {subs.map((s) => (
-          <div key={s.name} className="flex justify-between gap-3 border-t border-white/10 py-3">
+          <div key={s.name} className="flex justify-between gap-3 border-t border-black/10 py-3">
             <div className="min-w-0">
               <p className="truncate font-semibold">{s.name}</p>
               <p className="text-xs opacity-60">Every {s.gap} days · next about {date(s.next)}</p>
             </div>
             <div className="shrink-0 text-right">
               <p className="font-bold">₹{s.amount.toLocaleString("en-IN")}</p>
-              <p className="text-xs text-[#d8b56a]">{s.in < 0 ? "Overdue" : s.in === 0 ? "Today" : `in ${s.in} days`}</p>
+              <p className="text-xs text-[#ff9152]">{s.in < 0 ? "Overdue" : s.in === 0 ? "Today" : `in ${s.in} days`}</p>
             </div>
           </div>
         ))}

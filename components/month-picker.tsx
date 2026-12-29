@@ -55,7 +55,7 @@ export default function MonthPicker({ value, onChange, compact = false }: { valu
       </button>
 
       {open && (
-        <div className={`absolute z-50 w-64 border border-[var(--border)] bg-[#16151e] p-3 shadow-2xl ${compact ? "bottom-full left-1/2 mb-3 -translate-x-1/2 rounded-[20px]" : "right-0 top-full mt-2 rounded-2xl"}`}>
+        <div className={`absolute z-50 w-64 border border-[var(--border)] bg-[#ffffff] p-3 shadow-2xl ${compact ? "bottom-full left-1/2 mb-3 -translate-x-1/2 rounded-[20px]" : "right-0 top-full mt-2 rounded-2xl"}`}>
           <div className="flex items-center justify-between">
             <button type="button" aria-label="Previous year" onClick={() => setYear(year - 1)} className={arrow}>
               <ChevronLeft size={16} />
@@ -75,7 +75,7 @@ export default function MonthPicker({ value, onChange, compact = false }: { valu
                   onClick={() => pick(key)}
                   className={`rounded-lg py-2 text-sm ${
                     key === value
-                      ? "bg-[var(--accent)] font-semibold text-[#15120a]"
+                      ? "bg-[var(--accent)] font-semibold text-[#ffffff]"
                       : "text-[var(--text-primary)] hover:bg-[var(--surface-hover)]"
                   }`}
                 >

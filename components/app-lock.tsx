@@ -70,7 +70,7 @@ export default function AppLock({ children }: { children: ReactNode }) {
   async function addFace() {
     try {
       const c = (await navigator.credentials.create({ publicKey: {
-        challenge: random(), rp: { name: "Polarbear" }, user: { id: random(), name: "polarbear", displayName: "Polarbear" },
+        challenge: random(), rp: { name: "Jemsfinn" }, user: { id: random(), name: "jemsfinn", displayName: "Jemsfinn" },
         pubKeyCredParams: [{ type: "public-key", alg: -7 }, { type: "public-key", alg: -257 }],
         authenticatorSelection: { authenticatorAttachment: "platform", userVerification: "required" },
       } })) as PublicKeyCredential;
@@ -99,8 +99,8 @@ export default function AppLock({ children }: { children: ReactNode }) {
     <>
       <div inert={mode !== "open"} className="contents">{children}</div>
       {mode !== "open" && (
-        <div role="dialog" aria-modal="true" aria-label="App lock" className="fixed inset-0 z-[300] flex flex-col items-center justify-center gap-5 bg-[#0d0c13] p-6 text-center text-[#f5f0dc]">
-          <span className="text-5xl">🐻‍❄️</span>
+        <div role="dialog" aria-modal="true" aria-label="App lock" className="fixed inset-0 z-[300] flex flex-col items-center justify-center gap-5 bg-[#0d0c13] p-6 text-center text-[#f4fafc]">
+          <img src="/logo.svg" alt="" className="h-16 w-16" />
           {mode !== "checking" && <h2 className="text-lg font-bold">{{ locked: "Enter your PIN", new: "Choose a 4-digit PIN", confirm: "Enter it again", manage: "App lock is on" }[mode as "locked"]}</h2>}
           {mode === "checking" && (
             <>
@@ -111,7 +111,7 @@ export default function AppLock({ children }: { children: ReactNode }) {
           )}
           {keypad && (
             <>
-              <div aria-label={`${pin.length} of 4 digits entered`} className="flex gap-4">{[0, 1, 2, 3].map((i) => <span key={i} className={`h-3 w-3 rounded-full border border-[#d8b56a] ${i < pin.length ? "bg-[#d8b56a]" : ""}`} />)}</div>
+              <div aria-label={`${pin.length} of 4 digits entered`} className="flex gap-4">{[0, 1, 2, 3].map((i) => <span key={i} className={`h-3 w-3 rounded-full border border-[#ff9152] ${i < pin.length ? "bg-[#ff9152]" : ""}`} />)}</div>
               <div className="grid grid-cols-3 gap-3">
                 {["1","2","3","4","5","6","7","8","9","","0","⌫"].map((k) => k ? (
                   <button key={k} disabled={wait} onClick={() => k === "⌫" ? setPin(pin.slice(0, -1)) : enter(pin + k)} className="h-16 w-16 rounded-full bg-white/10 text-2xl active:bg-white/25 disabled:opacity-40">{k}</button>
@@ -119,11 +119,11 @@ export default function AppLock({ children }: { children: ReactNode }) {
               </div>
             </>
           )}
-          <p role="status" className="min-h-5 text-sm text-[#d8b56a]">{note}</p>
-          {mode === "locked" && read()?.face && <button onClick={useFace} className="rounded-full bg-[#d8b56a] px-6 py-3 font-bold text-[#15120a]">Unlock with Face ID</button>}
+          <p role="status" className="min-h-5 text-sm text-[#ff9152]">{note}</p>
+          {mode === "locked" && read()?.face && <button onClick={useFace} className="rounded-full bg-[#ff9152] px-6 py-3 font-bold text-[#ffffff]">Unlock with Face ID</button>}
           {mode === "manage" && (
             <>
-              <button onClick={addFace} className="rounded-full bg-[#d8b56a] px-6 py-3 font-bold text-[#15120a]">{read()?.face ? "Set up Face ID again" : "Turn on Face ID"}</button>
+              <button onClick={addFace} className="rounded-full bg-[#ff9152] px-6 py-3 font-bold text-[#ffffff]">{read()?.face ? "Set up Face ID again" : "Turn on Face ID"}</button>
               <button onClick={() => { localStorage.removeItem(KEY); setMode("open"); }} className="text-sm text-red-300">Turn off app lock</button>
             </>
           )}

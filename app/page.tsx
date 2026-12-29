@@ -10,7 +10,6 @@ import AddTransactionDialog from "@/components/add-transaction-dialog";
 import { DashboardSidebar, DashboardHeader } from "@/components/dashboard/dashboard-shell";
 import DashboardOverview from "@/components/dashboard/dashboard-overview";
 import { DashboardCharts } from "@/components/dashboard/dashboard-activity";
-import SafeToSpend from "@/components/dashboard/safe-to-spend";
 import { setViewMonth } from "@/lib/month-store";
 import TodayExpense from "@/components/today-expense";
 import { Intro, Ticker } from "@/components/dashboard/show";
@@ -77,6 +76,11 @@ export default function Home() {
   const [showAddTransaction, setShowAddTransaction] = useState(false);
   const [fullForm, setFullForm] = useState(false);
   const [chartPeriod, setChartPeriod] = useState("6");
+
+  // phones start on the last 3 months
+  useEffect(() => {
+    if (window.matchMedia("(max-width: 639px)").matches) setChartPeriod("3");
+  }, []);
 
   const monthlyBalance = dashboardData?.monthlyBalance ?? null;
   const monthlyBalanceFinalizedAt = dashboardData?.monthlyBalanceFinalizedAt ?? null;
@@ -342,14 +346,14 @@ export default function Home() {
           }).format(currentDate)
         );
 
-        if (hour >= 22 || hour < 5) return "Still up, Priyansh? 🌙";
+        if (hour >= 22 || hour < 5) return "Still up, Jenish? 🌙";
         return hour < 12
-          ? "Rise and shine, Priyansh ☀️"
+          ? "Rise and shine, Jenish ☀️"
           : hour < 17
-            ? "Hope your day’s going great, Priyansh 👋"
-            : "Good evening, Priyansh ✨";
+            ? "Hope your day’s going great, Jenish 👋"
+            : "Good evening, Jenish ✨";
       })()
-    : "Welcome, Priyansh 👋";
+    : "Welcome, Jenish 👋";
 
   return (
     <>
@@ -383,7 +387,7 @@ export default function Home() {
 
             <div id="overview" className="mx-auto max-w-[1500px] space-y-7 p-5 sm:p-8 lg:p-10">
               {/* Heading */}
-              <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+              <div className="flex min-h-[60vh] sm:min-h-[46vh] flex-col justify-between gap-4 sm:flex-row sm:items-start">
                 <div>
                   <p className="text-sm text-[#8A96A7]">{formattedDate}</p>
                   <h2 className="mt-1 text-2xl font-bold tracking-tight sm:text-[28px]">
@@ -430,14 +434,6 @@ export default function Home() {
 
               <Ticker transactions={dashboardData?.transactions ?? []} money={money} />
 
-              {isCurrentMonth && !loading && (
-                <SafeToSpend
-                  month={activeMonth}
-                  moneyLeft={monthlySaving}
-                  spent={monthlyNetExpense}
-                />
-              )}
-
 
               <DashboardCharts
                 chartPeriod={chartPeriod}
@@ -481,7 +477,7 @@ export default function Home() {
         onClick={() => setShowAddTransaction(true)}
         aria-label="Add transaction"
         title="Add transaction"
-        className="fixed bottom-6 right-6 z-30 hidden md:flex h-14 w-14 items-center justify-center rounded-full bg-[var(--accent)] text-[#15120a] shadow-2xl transition hover:bg-[var(--accent-hover)]"
+        className="fixed bottom-6 right-6 z-30 hidden md:flex h-14 w-14 items-center justify-center rounded-full bg-[var(--accent)] text-[#ffffff] shadow-2xl transition hover:bg-[var(--accent-hover)]"
       >
         <Plus size={26} />
       </button>
@@ -489,7 +485,7 @@ export default function Home() {
       {/* phones: today's spending sits above the bottom bar */}
       <TodayExpense
         transactions={dashboardData?.transactions ?? []}
-        className="fixed bottom-[calc(max(env(safe-area-inset-bottom),12px)+76px)] right-5 z-30 flex h-10 bg-[#16151e] shadow-2xl md:hidden"
+        className="fixed bottom-[calc(max(env(safe-area-inset-bottom),12px)+76px)] right-5 z-30 flex h-10 bg-[#ffffff] shadow-2xl md:hidden"
       />
 
       <Intro />

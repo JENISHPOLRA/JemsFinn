@@ -67,11 +67,11 @@ export default function LoginPage() {
 
         <div className="mb-8 text-center">
           <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EAF2FF] text-3xl">
-            🐻‍❄️
+            <img src="/logo.svg" alt="" className="h-full w-full rounded-2xl" />
           </div>
 
           <h1 className="text-2xl font-bold tracking-tight text-[#202B3C]">
-            Polarbear Finance
+            Jemsfinn
           </h1>
 
           <p className="mt-2 text-sm text-[#8995A6]">
@@ -145,7 +145,7 @@ export default function LoginPage() {
             <button
               type="submit"
               disabled={loading}
-              className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#477FCE] text-sm font-semibold text-white transition hover:bg-[#356DBD] disabled:opacity-60"
+              className="flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-[#e2622b] text-sm font-semibold text-white transition hover:bg-[#356DBD] disabled:opacity-60"
             >
               {loading ? (
                 <Loader2 size={18} className="animate-spin" />
@@ -171,7 +171,7 @@ export default function LoginPage() {
                 setError("");
                 setMessage("");
               }}
-              className="mt-2 text-sm font-semibold text-[#477FCE] hover:text-[#356DBD]"
+              className="mt-2 text-sm font-semibold text-[#e2622b] hover:text-[#356DBD]"
             >
               {isSignup ? "Sign in instead" : "Create an account"}
             </button>
@@ -183,7 +183,7 @@ export default function LoginPage() {
         </p>
 
         <div className="mt-4 text-center">
-          <Link href="/" className="text-xs text-[#8995A6] hover:text-[#477FCE]">
+          <Link href="/" className="text-xs text-[#8995A6] hover:text-[#e2622b]">
             Back to dashboard
           </Link>
         </div>

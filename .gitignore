@@ -51,3 +51,7 @@ node_modules/
 next
 polarbear-finance@0.1.0
 peachworlds-reference/
+
+node_modules/
+.next/
+.env*

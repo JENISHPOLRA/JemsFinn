@@ -560,7 +560,7 @@ export default function SettingsPage() {
                 <div className="flex justify-between gap-3">
                   <span>Application</span>
                   <span className="font-medium text-gray-900">
-                    Polarbear Finance
+                    Jemsfinn
                   </span>
                 </div>
                 <div className="flex justify-between gap-3">

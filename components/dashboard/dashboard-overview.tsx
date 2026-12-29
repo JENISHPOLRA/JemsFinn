@@ -19,28 +19,6 @@ export default function DashboardOverview(props: any) {
           tone="expense"
           hero
         />
-        <SummaryCard
-          title="Monthly Saving"
-          value={loading ? "Loading..." : monthlySaving === null ? "Not available" : money(monthlySaving)}
-          note="Balance minus monthly expense"
-          icon={<Wallet size={20} strokeWidth={1.7} />}
-          tone="saving"
-        />
-        <SummaryCard
-          title="Monthly Balance"
-          value={loading ? "Loading..." : monthlyBalance === null ? "Not set" : money(monthlyBalance)}
-          note={
-            monthlyBalance !== null
-              ? "Fixed balance for this month"
-              : canEnterMonthlyBalance
-                ? "Set your opening balance"
-                : "No balance recorded"
-          }
-          icon={<Wallet size={20} strokeWidth={1.7} />}
-          onClick={openBalanceModal}
-          action={monthlyBalance !== null ? <LockKeyhole size={14} /> : <ArrowUpRight size={15} />}
-          featured
-        />
       </div>
     </section>
   );

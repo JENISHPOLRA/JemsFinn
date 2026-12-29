@@ -130,7 +130,7 @@ export function DashboardCharts(props: DashboardChartsProps) {
         <div className="mt-5 h-[240px] w-full sm:h-[270px]">
           {spendingData.length > 0 ? (
             <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={spendingData} margin={{ top: 10, right: 8, left: -20, bottom: 0 }}>
+              <AreaChart data={spendingData} margin={{ top: 10, right: 8, left: -8, bottom: 0 }}>
                 <defs>
                   <linearGradient id="incomeGradient" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stopColor="#778D7A" stopOpacity={0.28} />
@@ -154,7 +154,8 @@ export function DashboardCharts(props: DashboardChartsProps) {
                   axisLine={false}
                   tickLine={false}
                   tick={{ fill: "var(--text-muted)", fontSize: 10 }}
-                  tickFormatter={(value) => `₹${value / 1000}k`}
+                  allowDecimals={false}
+                  tickFormatter={(value) => (value >= 1000 ? `₹${value / 1000}k` : `₹${value}`)}
                   width={48}
                 />
                 <Tooltip

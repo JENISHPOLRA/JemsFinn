@@ -57,11 +57,11 @@ function ProfileMenu({ mobile = false, totalSaving }: { mobile?: boolean; totalS
         aria-expanded={profileOpen}
         className={`flex items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface-secondary)] text-sm font-semibold text-[var(--text-primary)] transition hover:bg-[var(--surface-hover)] focus:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent)] ${mobile ? "h-9 w-9 active:scale-90" : "h-10 w-10"}`}
       >
-        P
+        J
       </button>
 
             {profileOpen && (
-              <div className={`absolute right-0 z-50 w-60 border border-[var(--border)] p-2 text-left shadow-2xl ${mobile ? "bottom-full mb-3 rounded-[20px] bg-[#16151e]" : "top-full mt-3 rounded-2xl bg-[var(--surface)]"}`}>
+              <div className={`absolute right-0 z-50 w-60 border border-[var(--border)] p-2 text-left shadow-2xl ${mobile ? "bottom-full mb-3 rounded-[20px] bg-[#ffffff]" : "top-full mt-3 rounded-2xl bg-[var(--surface)]"}`}>
                 <div className="border-b border-[var(--border-soft)] px-3 py-3">
                   <p className="text-sm font-semibold text-[var(--text-primary)]">
                     My Account
@@ -165,11 +165,11 @@ export function DashboardHeader(props: any) {
 
         <Link href="/" className="flex min-w-0 items-center gap-2 sm:gap-3">
           <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-[var(--border)] bg-[var(--surface-secondary)] text-2xl">
-            🐻‍❄️
+            <img src="/logo.svg" alt="" className="h-full w-full rounded-2xl" />
           </div>
           <div>
             <h1 className="text-lg font-bold tracking-tight text-[var(--text-primary)]">
-              Polarbear
+              Jemsfinn
             </h1>
             <p className="whitespace-nowrap text-[10px] text-[var(--text-muted)] sm:text-[11px] sm:tracking-wide">
               PERSONAL FINANCE
@@ -206,13 +206,6 @@ export function DashboardHeader(props: any) {
           <div className="hidden md:block">
             <MonthPicker value={month} onChange={props.onMonthChange} />
           </div>
-
-          <div className="hidden h-11 items-center gap-2 whitespace-nowrap rounded-xl border border-[var(--border)] bg-[var(--surface-secondary)] px-4 sm:flex">
-            <Wallet size={17} className="text-[var(--accent)]" />
-            <span className="text-[11px] uppercase tracking-wider text-[var(--text-muted)]">Total saving</span>
-            <span className="text-sm font-bold text-[var(--text-primary)]">{money(finalizedTotalSaving)}</span>
-          </div>
-
           <div className="hidden md:block">
             <ProfileMenu key={current} />
           </div>
@@ -224,7 +217,7 @@ export function DashboardHeader(props: any) {
     {/* phones only: floating glass bar */}
     <nav
       aria-label="Quick actions"
-      className="pb-tabbar fixed inset-x-5 bottom-[max(env(safe-area-inset-bottom),12px)] z-40 mx-auto flex h-16 max-w-md items-center rounded-full border border-white/15 bg-[#16151e]/55 px-2 shadow-[0_10px_32px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-2xl backdrop-saturate-150 md:hidden"
+      className="pb-tabbar fixed inset-x-5 bottom-[max(env(safe-area-inset-bottom),12px)] z-40 mx-auto flex h-16 max-w-md items-center rounded-full border border-black/10 bg-[#ffffff]/55 px-2 shadow-[0_10px_32px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.14)] backdrop-blur-2xl backdrop-saturate-150 md:hidden"
     >
       <MonthPicker compact value={month} onChange={props.onMonthChange} />
 
@@ -233,13 +226,13 @@ export function DashboardHeader(props: any) {
           type="button"
           onClick={() => props.setShowAddTransaction(true)}
           aria-label="Add transaction"
-          className="flex h-11 w-14 items-center justify-center rounded-full bg-[var(--accent)] text-[#15120a] transition active:scale-90"
+          className="flex h-11 w-14 items-center justify-center rounded-full bg-[var(--accent)] text-[#ffffff] transition active:scale-90"
         >
           <Plus size={26} />
         </button>
       </div>
 
-      <ProfileMenu key={current} mobile totalSaving={money(finalizedTotalSaving)} />
+      <ProfileMenu key={current} mobile />
     </nav>
     </>
   );
